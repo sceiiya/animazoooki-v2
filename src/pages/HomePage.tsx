@@ -1,13 +1,22 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import ProductCard from '@/components/ProductCard';
+import PageMeta from '@/components/PageMeta';
 import { getFeaturedProducts, getNewArrivals } from '@/data/products';
 import { categories } from '@/data/categories';
 import { seriesList } from '@/data/series';
 import { articles } from '@/data/articles';
 import { useTheme } from '@/context/ThemeContext';
+import { staticPageSeo } from '@/seo/pages';
 import tensuraCover from '@/assets/images/tensura-cover.png';
+
+const homeSeoByPath = {
+  '/': staticPageSeo.home,
+  '/about': staticPageSeo.about,
+  '/shipping': staticPageSeo.shipping,
+  '/contact': staticPageSeo.contact,
+} as const;
 
 const heroSlides = [
   {
@@ -29,6 +38,8 @@ const heroSlides = [
 
 export default function HomePage() {
   const { theme } = useTheme();
+  const { pathname } = useLocation();
+  const seo = homeSeoByPath[pathname as keyof typeof homeSeoByPath] ?? staticPageSeo.home;
   const [currentSlide, setCurrentSlide] = useState(0);
   const featuredProducts = getFeaturedProducts();
   const newArrivals = getNewArrivals();
@@ -45,6 +56,8 @@ export default function HomePage() {
 
   return (
     <div className={theme === 'dark' ? 'bg-pattern-dark' : 'bg-pattern-light'}>
+      <PageMeta title={seo.title} description={seo.description} path={seo.path} />
+      <h1 className="sr-only">{seo.title}</h1>
       {/* Hero Carousel */}
       <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
         {heroSlides.map((slide, index) => (

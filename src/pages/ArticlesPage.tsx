@@ -1,12 +1,39 @@
-import { Link } from 'react-router-dom';
-import { articles } from '@/data/articles';
+import { Link, useParams } from 'react-router-dom';
+import { articles, getArticleById } from '@/data/articles';
 import { useTheme } from '@/context/ThemeContext';
+import PageMeta from '@/components/PageMeta';
+import { staticPageSeo } from '@/seo/pages';
 
 export default function ArticlesPage() {
   const { theme } = useTheme();
+  const { id } = useParams();
+  const article = id ? getArticleById(id) : undefined;
+  const seo = article
+    ? {
+        title: article.title,
+        description: article.summary,
+        path: `/articles/${article.id}`,
+        type: 'article' as const,
+        image: article.image,
+      }
+    : {
+        title: staticPageSeo.articles.title,
+        description: staticPageSeo.articles.description,
+        path: staticPageSeo.articles.path,
+        type: 'website' as const,
+        image: undefined,
+      };
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-pattern-dark' : 'bg-pattern-light'}`}>
+      <PageMeta
+        title={seo.title}
+        description={seo.description}
+        path={seo.path}
+        type={seo.type}
+        image={seo.image}
+        noIndex={Boolean(id) && !article}
+      />
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="bg-brand-red-dark/90 text-white py-6 px-4 rounded-lg text-center mb-8">

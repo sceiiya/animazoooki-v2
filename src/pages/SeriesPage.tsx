@@ -1,12 +1,16 @@
 import { Link } from 'react-router-dom';
 import { seriesList } from '@/data/series';
 import { useTheme } from '@/context/ThemeContext';
+import PageMeta from '@/components/PageMeta';
+import { staticPageSeo } from '@/seo/pages';
 
 export default function SeriesPage() {
   const { theme } = useTheme();
+  const seo = staticPageSeo.series;
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-pattern-dark' : 'bg-pattern-light'}`}>
+      <PageMeta title={seo.title} description={seo.description} path={seo.path} />
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="bg-brand-red-dark/90 text-white py-6 px-4 rounded-lg text-center mb-8">

@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ChevronLeft, CreditCard, Truck, Check } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useTheme } from '@/context/ThemeContext';
+import PageMeta from '@/components/PageMeta';
+import { staticPageSeo } from '@/seo/pages';
 import toast from 'react-hot-toast';
 
 export default function CheckoutPage() {
@@ -39,11 +41,25 @@ export default function CheckoutPage() {
     toast.success('Order placed successfully!');
   };
 
+  const checkoutMeta = (
+    <PageMeta
+      title={orderPlaced ? 'Order Confirmed' : staticPageSeo.checkout.title}
+      description={
+        orderPlaced
+          ? 'Your AnimeZuki demo order was placed successfully. Thank you for shopping anime merchandise with us.'
+          : staticPageSeo.checkout.description
+      }
+      path={staticPageSeo.checkout.path}
+      noIndex={staticPageSeo.checkout.noIndex}
+    />
+  );
+
   if (state.items.length === 0 && !orderPlaced) {
     return (
       <div className={`min-h-screen flex items-center justify-center ${theme === 'dark' ? 'bg-brand-dark text-brand-cream' : 'bg-brand-cream text-brand-dark'}`}>
+        {checkoutMeta}
         <div className="text-center">
-          <p className="text-2xl font-bold mb-4">Your cart is empty</p>
+          <h1 className="text-2xl font-bold mb-4">Your cart is empty</h1>
           <Link to="/products" className="text-brand-red hover:underline">
             Continue Shopping
           </Link>
@@ -55,6 +71,7 @@ export default function CheckoutPage() {
   if (orderPlaced) {
     return (
       <div className={`min-h-screen flex items-center justify-center ${theme === 'dark' ? 'bg-brand-dark' : 'bg-brand-cream'}`}>
+        {checkoutMeta}
         <div className={`max-w-md mx-auto p-8 rounded-lg shadow-lg text-center ${theme === 'dark' ? 'bg-brand-dark/50' : 'bg-white'}`}>
           <div className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
             <Check size={40} className="text-white" />
@@ -81,6 +98,7 @@ export default function CheckoutPage() {
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-pattern-dark' : 'bg-pattern-light'}`}>
+      {checkoutMeta}
       <div className="max-w-6xl mx-auto px-4 py-8">
         {/* Back Link */}
         <Link

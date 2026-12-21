@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Star, Minus, Plus, ShoppingCart, Heart, ChevronLeft } from 'lucide-react';
 import { getProductById, products } from '@/data/products';
 import ProductCard from '@/components/ProductCard';
+import PageMeta from '@/components/PageMeta';
 import { useCart } from '@/context/CartContext';
 import { useTheme } from '@/context/ThemeContext';
 import toast from 'react-hot-toast';
@@ -21,8 +22,14 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className={`min-h-screen flex items-center justify-center ${theme === 'dark' ? 'bg-brand-dark text-brand-cream' : 'bg-brand-cream text-brand-dark'}`}>
+        <PageMeta
+          title="Product Not Found"
+          description="This AnimeZuki product could not be found. Browse the catalog for available anime merchandise."
+          path={`/product/${id ?? ''}`}
+          noIndex
+        />
         <div className="text-center">
-          <p className="text-2xl font-bold mb-4">Product not found</p>
+          <h1 className="text-2xl font-bold mb-4">Product not found</h1>
           <Link to="/products" className="text-brand-red hover:underline">
             Back to Products
           </Link>
@@ -74,6 +81,13 @@ export default function ProductDetailPage() {
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-pattern-dark' : 'bg-pattern-light'}`}>
+      <PageMeta
+        title={product.name}
+        description={product.description}
+        path={`/product/${product.id}`}
+        type="product"
+        image={product.images[0]}
+      />
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Breadcrumb */}
         <Link

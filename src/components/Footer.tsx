@@ -83,7 +83,7 @@ export default function Footer() {
       {/* Links */}
       <div className="py-6">
         <div className="max-w-7xl mx-auto px-4">
-          <h3 className="text-center font-bold mb-4">Helpful Links</h3>
+          <h2 className="text-center font-bold mb-4">Helpful Links</h2>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             <Link to="/products" className="hover:text-brand-red transition">Shop</Link>
             <Link to="/categories" className="hover:text-brand-red transition">Categories</Link>

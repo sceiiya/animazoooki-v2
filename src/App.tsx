@@ -14,6 +14,7 @@ import SeriesPage from '@/pages/SeriesPage';
 import ArticlesPage from '@/pages/ArticlesPage';
 import CheckoutPage from '@/pages/CheckoutPage';
 import ProfilePage from '@/pages/ProfilePage';
+import NotFoundPage from '@/pages/NotFoundPage';
 
 function App() {
   return (
@@ -22,7 +23,7 @@ function App() {
         <Router>
           <div className="min-h-screen flex flex-col">
             <Header />
-            <main className="flex-1">
+            <main id="main-content" className="flex-1">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/products" element={<ProductsPage />} />
@@ -36,6 +37,7 @@ function App() {
                 <Route path="/about" element={<HomePage />} />
                 <Route path="/shipping" element={<HomePage />} />
                 <Route path="/contact" element={<HomePage />} />
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </main>
             <Footer />
