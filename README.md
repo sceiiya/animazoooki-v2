@@ -1,135 +1,71 @@
 # AnimeZuki V2
 
-**AnimeZuki V2** is a modern, Vercel-ready port of the original [sceiiya/animazoooki](https://github.com/sceiiya/animazoooki) anime merch e-commerce website.
+A modern, Vercel-ready rewrite of the [sceiiya/animazoooki](https://github.com/sceiiya/animazoooki) anime merchandise e-commerce store, originally built with PHP, MySQL, and AWS S3/CloudFront.
 
-The original was built with PHP + MySQL + AWS S3/CloudFront. This version is a complete rewrite using modern web technologies, deployable to Vercel with zero configuration.
+**Live demo:** https://animazoooki-v2.vercel.app
+
+## Key Features
+
+- **Home page:** hero section, featured products, top series, categories, and anime news
+- **Product catalog (`/products`):** search, category/series filtering, and sorting
+- **Product detail (`/product/:id`):** image gallery, size/variation selection, add to cart, and buy now
+- **Browse by category (`/categories`) and anime series (`/series`)**
+- **Shopping cart:** slide-out drawer with quantity controls, persisted in `localStorage`
+- **Demo checkout (`/checkout`):** order confirmation without real payments
+- **Profile (`/profile`):** account info, purchases, vouchers, and settings with demo data
+- **Articles (`/articles`, `/articles/:id`):** anime news section
+- **Light/dark theme** toggle, persisted in `localStorage`
+- **Responsive, mobile-first layout** with toast notifications and a back-to-top button
 
 ## Tech Stack
 
-- **Frontend:** React 19 + TypeScript
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS v4
-- **Routing:** React Router DOM v7
-- **State Management:** React Context + localStorage persistence
-- **Notifications:** react-hot-toast
-- **Icons:** Lucide React
-- **Deployment:** Vercel (zero-config)
+- React 19 + TypeScript
+- Vite
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- React Router DOM v7
+- React Context for cart and theme state, persisted in `localStorage`
+- react-hot-toast, Lucide React icons
+- oxlint for linting
+- Deployed on Vercel (SPA rewrites via `vercel.json`)
 
-## Features
+## Local Development
 
-All original features have been preserved and modernized:
-
-- **Home Page** - Hero carousel, featured products, top series, categories, and anime news
-- **Product Catalog** - Browse all products with search, category/series filtering, and sorting
-- **Product Detail** - Image gallery, size/variation selection, add to cart, buy now
-- **Categories** - Browse by product category (T-shirts, Hoodies, Figures, etc.)
-- **Series** - Browse by anime series (Hololive, Nijisanji, Mushoku Tensei, etc.)
-- **Shopping Cart** - Slide-out drawer with quantity controls and localStorage persistence
-- **Checkout** - Demo checkout flow with order confirmation
-- **Profile** - Account info, purchases, vouchers, settings (demo data)
-- **Articles/News** - Anime news section
-- **Light/Dark Theme** - Toggle with localStorage persistence
-- **Responsive Design** - Mobile-first, works on all devices
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- pnpm (recommended) or npm
-
-### Installation
+Requires Node.js 18+ and pnpm.
 
 ```bash
-# Clone the repository
-git clone https://github.com/sceiiya/animazuki-v2.git
-cd animazuki-v2
+git clone https://github.com/sceiiya/animazoooki-v2.git
+cd animazoooki-v2
+git checkout prime
 
-# Install dependencies
 pnpm install
-
-# Start development server
 pnpm dev
 ```
 
-### Build for Production
+## Scripts
 
-```bash
-pnpm build
-```
+| Script | Command | Description |
+|--------|---------|-------------|
+| `pnpm dev` | `vite` | Start the development server |
+| `pnpm build` | `tsc -b && vite build` | Type-check and build to `dist/` |
+| `pnpm preview` | `vite preview` | Preview the production build |
+| `pnpm lint` | `oxlint` | Run the linter |
 
-The build output will be in the `dist/` folder.
+## Environment Variables
 
-### Preview Production Build
-
-```bash
-pnpm preview
-```
-
-## Deploy to Vercel
-
-This project is configured for zero-config Vercel deployment:
-
-1. Push to GitHub
-2. Import the repository in [Vercel Dashboard](https://vercel.com/new)
-3. Deploy!
-
-Or use the Vercel CLI:
-
-```bash
-npx vercel
-```
+None required. All data is static demo data bundled with the app.
 
 ## Project Structure
 
 ```
-animazuki-v2/
-├── src/
-│   ├── assets/images/     # Product, series, category images
-│   ├── components/        # Reusable UI components
-│   │   ├── Header.tsx
-│   │   ├── Footer.tsx
-│   │   ├── CartDrawer.tsx
-│   │   ├── ProductCard.tsx
-│   │   └── BackToTop.tsx
-│   ├── context/           # React Context providers
-│   │   ├── CartContext.tsx
-│   │   └── ThemeContext.tsx
-│   ├── data/              # Demo product/category/series data
-│   │   ├── products.ts
-│   │   ├── categories.ts
-│   │   ├── series.ts
-│   │   └── articles.ts
-│   ├── pages/             # Page components
-│   │   ├── HomePage.tsx
-│   │   ├── ProductsPage.tsx
-│   │   ├── ProductDetailPage.tsx
-│   │   ├── CategoriesPage.tsx
-│   │   ├── SeriesPage.tsx
-│   │   ├── ArticlesPage.tsx
-│   │   ├── CheckoutPage.tsx
-│   │   └── ProfilePage.tsx
-│   ├── App.tsx            # Main app with routing
-│   ├── main.tsx           # Entry point
-│   └── index.css          # Tailwind CSS styles
-├── vercel.json            # Vercel SPA routing config
-├── vite.config.ts         # Vite configuration
-└── package.json
+src/
+├── components/   # Header, Footer, CartDrawer, ProductCard, BackToTop
+├── context/      # CartContext, ThemeContext
+├── data/         # products, categories, series, articles
+├── pages/        # Home, Products, ProductDetail, Categories, Series, Articles, Checkout, Profile
+├── App.tsx       # Routes
+└── main.tsx
 ```
-
-## Original Repository
-
-This is a Vercel-ready modernization of:
-- **Repository:** [sceiiya/animazoooki](https://github.com/sceiiya/animazoooki)
-- **Branch:** `prime`
-- **Original Stack:** PHP + HTML/CSS/JS/jQuery + AWS S3
 
 ## Credits
 
-- Original design and development by **Jayfourth** and **Sceiiya**
-- Product images and branding from the original animazoooki project
-- Modernized port for Vercel deployment
-
-## License
-
-MIT License - See original repository for details.
+Original design and development by Jayfourth and Sceiiya.
