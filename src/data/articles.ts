@@ -37,3 +37,7 @@ export const articles: Article[] = [
     date: "2021-10-08"
   }
 ];
+
+export const getArticleById = (id: string): Article | undefined => {
+  return articles.find((article) => article.id === id);
+};

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { User, ShoppingBag, Ticket, Settings, Lock } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import PageMeta from '@/components/PageMeta';
+import { staticPageSeo } from '@/seo/pages';
 
 type TabType = 'account' | 'purchases' | 'vouchers' | 'password' | 'settings';
 
@@ -37,6 +39,13 @@ export default function ProfilePage() {
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-pattern-dark' : 'bg-pattern-light'}`}>
+      <PageMeta
+        title={staticPageSeo.profile.title}
+        description={staticPageSeo.profile.description}
+        path={staticPageSeo.profile.path}
+        noIndex={staticPageSeo.profile.noIndex}
+      />
+      <h1 className="sr-only">My Profile</h1>
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="grid md:grid-cols-4 gap-6">
           {/* Sidebar */}

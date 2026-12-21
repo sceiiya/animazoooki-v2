@@ -2,10 +2,12 @@ import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, Filter, X } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
+import PageMeta from '@/components/PageMeta';
 import { products, searchProducts } from '@/data/products';
 import { categories } from '@/data/categories';
 import { seriesList } from '@/data/series';
 import { useTheme } from '@/context/ThemeContext';
+import { staticPageSeo } from '@/seo/pages';
 
 type SortOption = 'default' | 'price-asc' | 'price-desc' | 'rating' | 'newest';
 
@@ -61,8 +63,22 @@ export default function ProductsPage() {
 
   const hasActiveFilters = searchQuery || selectedCategory || selectedSeries;
 
+  let seoTitle: string = staticPageSeo.products.title;
+  let seoDescription: string = staticPageSeo.products.description;
+  if (searchQuery) {
+    seoTitle = `Search results for "${searchQuery}"`;
+    seoDescription = `Search AnimeZuki merch for "${searchQuery}". Browse matching T-shirts, figures, stickers, and other anime merchandise.`;
+  } else if (selectedCategory) {
+    seoTitle = `${selectedCategory} Merch`;
+    seoDescription = `Shop ${selectedCategory} anime merchandise at AnimeZuki. Find series-inspired ${selectedCategory.toLowerCase()} with sizes, variations, and collector details.`;
+  } else if (selectedSeries) {
+    seoTitle = `${selectedSeries} Merch`;
+    seoDescription = `Shop ${selectedSeries} merchandise at AnimeZuki, including apparel, figures, and accessories inspired by the series.`;
+  }
+
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-pattern-dark' : 'bg-pattern-light'}`}>
+      <PageMeta title={seoTitle} description={seoDescription} path="/products" />
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Header */}
         <div className="bg-brand-red-dark/90 text-white py-6 px-4 rounded-lg text-center mb-8">
